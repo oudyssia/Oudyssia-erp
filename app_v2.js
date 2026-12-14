@@ -270,6 +270,15 @@ if (!finance.virements) finance.virements = [];
 // 3. CALCULS MÉTIER
 // ══════════════════════════════════════
 
+// SKU automatique : plus grand numero ODY-### existant + 1
+function nextSku() {
+  const max = products.reduce((m, p) => {
+    const k = parseInt(String(p.sku || '').replace(/\D/g, ''), 10);
+    return isNaN(k) ? m : Math.max(m, k);
+  }, 0);
+  return 'ODY-' + String(max + 1).padStart(3, '0');
+}
+
 function getProduct(sku) { return products.find(p => p.sku === sku); }
 
 function calcFraisLivraison(sku, plateforme, numCommande, fraisReels) {
@@ -321,7 +330,7 @@ function calcVente(v, index) {
   else if (margeP >= 0.2) qualite = 'Correcte';
   else if (margeP >= 0.1) qualite = 'Faible';
   else qualite = 'Très faible';
-  return { ...v, prixAchat, ca, margeB, margeP, qualite, fraisPlat, fraisLivr, margeNette };
+  return { ...v, nom: p.nom, prixAchat, ca, margeB, margeP, qualite, fraisPlat, fraisLivr, margeNette };
 }
 
 function getStockActuel(sku) {
@@ -934,7 +943,7 @@ function saveProduit(e) {
   const idx = parseInt(document.getElementById('p-edit-idx').value);
   const poids = parseInt(document.getElementById('p-poids').value)||0;
   const data = {
-    sku: document.getElementById('p-sku').value.trim(),
+    sku: idx >= 0 ? document.getElementById('p-sku').value.trim() : nextSku(),
     nom: document.getElementById('p-nom').value.trim(),
     marque: document.getElementById('p-marque').value.trim(),
     achat: parseFloat(document.getElementById('p-achat').value)||0,
@@ -1689,7 +1698,7 @@ function openModal(type) {
     document.getElementById('vente-preview').classList.remove('show');
     document.getElementById('modal-vente').classList.add('open');
   } else if (type === 'produit') {
-    if (document.getElementById('p-edit-idx').value === '-1') { document.getElementById('form-produit').reset(); document.getElementById('modal-produit-title').textContent = 'Nouveau produit'; }
+    if (document.getElementById('p-edit-idx').value === '-1') { document.getElementById('form-produit').reset(); document.getElementById('modal-produit-title').textContent = 'Nouveau produit'; document.getElementById('p-sku').value = nextSku(); document.getElementById('p-sku').readOnly = true; } else { document.getElementById('p-sku').readOnly = false; }
     document.getElementById('modal-produit').classList.add('open');
   } else if (type === 'achat') {
     document.getElementById('form-achat').reset();

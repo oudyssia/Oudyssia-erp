@@ -30,6 +30,7 @@ window.db = firebase.firestore();
 </script>
 
 <link rel="stylesheet" href="style_updated.css">
+<link rel="stylesheet" href="style_cc.css">
 <style>
 /* ── DASHBOARD MONTH FILTER ── */
 .dashboard-toolbar {
@@ -242,6 +243,7 @@ window.db = firebase.firestore();
     <a href="#" class="nav-item" data-page="achats"><span class="nav-icon">◇</span><span>Achats</span></a>
     <a href="#" class="nav-item" data-page="finance"><span class="nav-icon">▣</span><span>Finance</span></a>
     <a href="#" class="nav-item" data-page="reassorts"><span class="nav-icon">△</span><span>Réassorts</span></a>
+    <a href="#" class="nav-item" data-page="radar"><span class="nav-icon">✦</span><span>Radar</span></a>
   </nav>
   <div class="sidebar-footer">
     <div class="sidebar-score" id="sidebar-score">
@@ -265,6 +267,7 @@ window.db = firebase.firestore();
 
   <!-- DASHBOARD -->
   <section class="page active" id="page-dashboard">
+    <div id="cc-top"></div>
 
     <!-- ★ NOUVEAU — Filtre mois dashboard -->
     <div class="dashboard-toolbar">
@@ -417,6 +420,8 @@ window.db = firebase.firestore();
   </section>
 
   <!-- REASSORTS INTELLIGENT -->
+  <section class="page" id="page-radar"><div id="radar-content"></div></section>
+
   <section class="page" id="page-reassorts">
     <div class="card">
       <div class="card-header">
@@ -589,6 +594,8 @@ window.db = firebase.firestore();
 <div class="toast" id="toast"></div>
 
 <script src="app_v2.js"></script>
+<script src="marche.js"></script>
+<script src="radar.js"></script>
 </div>
 </body>
 </html>
