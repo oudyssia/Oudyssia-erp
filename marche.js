@@ -1,27 +1,18 @@
-/* OUDYSSIA — Signaux marché (mis à jour à la demande, pas en temps réel)
-   Dernière veille : 14/12/2026. Pour rafraîchir : demande une "veille marché" à Claude,
-   il remplace ce fichier. Les indices "heat" sont des estimations, pas des chiffres officiels. */
+/* OUDYSSIA — Signaux marché, fenêtre 30 jours (mis à jour à la demande, pas en temps réel)
+   Veille du 15/12/2026. L'app masque automatiquement tout signal de plus de 30 jours.
+   preuve = nature du signal : "avis récents" ou "nouveauté" (ce ne sont pas des chiffres de ventes). */
 window.MARCHE = {
-  maj: '2026-12-14',
-  resume: 'Gourmand/vanille et ambré en tête, oud & bois profonds, fruité sombre (cerise). TikTok Shop tire Lattafa. Saison : hiver.',
-  tendances: [
-    {tag:'Gourmand / vanille', force:5},
-    {tag:'Ambré chaud', force:4},
-    {tag:'Oud & bois profonds', force:4},
-    {tag:'Fruité sombre (cerise)', force:3},
-    {tag:'Layering TikTok', force:3}
-  ],
-  // Indice de chaleur par marque (0-5), estimation d'après les classements récents
-  marques: {'Lattafa':5,'French Avenue':4,'Armaf':4,'Afnan':3,'Rasasi':3,'Swiss Arabian':3,'Ahmed Al Maghribi':3,'Maison Asrar':3},
-  // match = mots-clés pour détecter si le parfum est déjà dans ton catalogue
+  maj: '2026-12-15',
+  resume: 'Fenêtre 15/11 → 15/12/2026 : trois nouveautés Lattafa avec avis récents (Fearless, Fahad, Khamrah Mira). Aucune donnée de ventes publique datée de moins de 30 jours n\'a été trouvée : le meilleur indicateur reste tes propres ventes.',
+  tendances: [],
+  // Indice marque (0-5) : Lattafa = 3 nouveautés dans la fenêtre. Les autres marques restent à 2 faute de signal daté.
+  marques: {'Lattafa': 4},
   candidats: [
-    {nom:'Lattafa Khamrah',               marque:'Lattafa',       match:['khamrah'],        tags:['Gourmand','Hiver'],  prio:5, signal:'Souvent n°1 des classements de parfums arabes 2026'},
-    {nom:'Lattafa Khamrah Qahwa',         marque:'Lattafa',       match:['qahwa'],          tags:['Gourmand','Café'],   prio:5, signal:'Déclinaison de Khamrah, même public'},
-    {nom:'Lattafa Yara',                  marque:'Lattafa',       match:['yara'],           tags:['Vanille','Gourmand'],prio:4, signal:'Valeur sûre, vanille crémeuse'},
-    {nom:'Lattafa Eclaire',               marque:'Lattafa',       match:['eclaire','éclaire'],tags:['Gourmand'],        prio:4, signal:'Présent dans les tops récents'},
-    {nom:'Lattafa Ana Abiyedh',           marque:'Lattafa',       match:['abiyedh'],        tags:['Frais','Musqué'],    prio:3, signal:'Présent dans les tops récents'},
-    {nom:'French Avenue Liquid Brun',     marque:'French Avenue', match:['liquid brun'],    tags:['Gourmand','Ambré'],  prio:4, signal:'Dans les tops 2026, marque que tu vends déjà'},
-    {nom:'Armaf Club de Nuit Intense Man',marque:'Armaf',         match:['intense'],        tags:['Fruité fumé'],       prio:4, signal:'Référence citée dans les guides 2026'},
-    {nom:'Lattafa Asad',                  marque:'Lattafa',       match:['asad'],           tags:['Épicé','Ambré'],     prio:3, signal:'Souvent comparé à Khamrah dans les guides'}
+    {nom:'Lattafa Fearless', marque:'Lattafa', match:['fearless'], tags:['Homme','Cacao','Tabac'], prio:3, date:'2026-12-11', preuve:'avis récents',
+     signal:'Nouveauté 2026 (cacao, lavande, tabac) ; avis positifs publiés début décembre'},
+    {nom:'Lattafa Fahad', marque:'Lattafa', match:['fahad'], tags:['Homme','Ananas','Épicé'], prio:3, date:'2026-12-10', preuve:'avis récents',
+     signal:'Nouveauté 2026 (ananas, poivre noir, lavande, encens) ; avis du 10 décembre'},
+    {nom:'Lattafa Khamrah Mira', marque:'Lattafa', match:['khamrah mira'], tags:['Femme','Vanille','Gourmand'], prio:4, date:'2026-11-16', preuve:'nouveauté',
+     signal:'Nouvelle déclinaison de la ligne Khamrah (vanille, cacao, cannelle), ligne déjà très demandée'}
   ]
 };

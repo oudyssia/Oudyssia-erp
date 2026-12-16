@@ -31,3 +31,23 @@
 .cc-cand{background:var(--dark-3);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:12px}.cc-cand.own{opacity:.7}
 .cc-cand-h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:5px}.cc-cand-s{color:var(--text-dim);font-size:11px}.cc-cand-f{color:var(--gold-light);font-size:11px;margin:4px 0 6px}
 @media(max-width:1100px){.cc-grid{grid-template-columns:1fr;grid-template-areas:"hub" "desks" "brief"}.cc-desks{grid-template-columns:repeat(2,1fr)}}
+
+/* ── Correctifs mobile + circuit commande ── */
+.cc-grid>*{min-width:0;max-width:100%}
+#cc-top{max-width:100%}
+.cc-x{background:none;border:1px solid var(--line);color:var(--text-dim);border-radius:8px;padding:4px 9px;font-size:11px;cursor:pointer}
+.cc-help{font-size:10.5px;color:var(--text-dim);margin:-2px 0 6px;line-height:1.4}
+@media(max-width:1100px){.cc-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .cc-hubwrap{min-height:0;padding:12px 0}
+  .cc-hub{width:236px;height:236px}
+  .cc-core{inset:70px}
+  .cc-node{width:56px;height:46px;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-108px) rotate(calc(var(--a) * -1))}
+  .cc-desks{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .cc-desk{padding:10px}.cc-desk-v{font-size:19px}.cc-desk-s{font-size:10px}
+  .cc-brief{padding:12px}
+  .cc-row{flex-wrap:wrap;gap:6px 10px}
+  .cc-sku{order:1;min-width:0}.cc-q{order:2}.cc-bud{order:3;margin-left:auto;min-width:0}.cc-btn,.cc-x{order:4}
+  .cc-nm{order:5;flex:1 1 100%;white-space:normal}.cc-why{order:6;flex:1 1 100%}
+  .cc-cand-h{flex-direction:column}
+}

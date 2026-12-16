@@ -956,6 +956,7 @@ function saveProduit(e) {
     dispo_site: document.getElementById('p-dispo-site').value,
     notes: document.getElementById('p-notes').value.trim(),
     reassort: idx >= 0 ? (products[idx].reassort || 0) : 0,
+    commande: idx >= 0 ? products[idx].commande : undefined,
     prix_mini: 0,
     frais_livraison: poids <= 500 ? 6.9 : poids <= 1200 ? 8.9 : 10.9,
   };
